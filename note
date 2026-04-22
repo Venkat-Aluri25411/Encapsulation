@@ -1,0 +1,128 @@
+Encapsulation means wrapping data and methods inside a class and protecting the data using the private access modifier.
+It is a basic OOP concept used to hide internal details and give controlled access.
+
+Encapsulation means data hiding.
+
+It combines variables and methods in one class.
+
+private is used to hide data from outside the class.
+
+Access to private data is given through public methods.
+
+Getter methods are used to read private values.
+
+Setter methods are used to update private values.
+
+Validation can be added inside setter methods.
+
+Encapsulation helps protect data from invalid changes.
+
+It makes code more secure, clean, and easy to maintain.
+
+
+Important points:
+Inside the same class, private members can be accessed directly.
+
+Outside the class, private members cannot be accessed directly.
+
+Encapsulation gives controlled access to data.
+
+It is like a shield around data.
+
+It is one of the main pillars of OOP.
+
+
+
+Practice On Encapsulation Day 01
+ public class Player{
+
+    private int runs;
+    private String name;
+    public int getRuns(){
+            return runs;
+    }
+    public String  getName(){
+        return name;
+    }
+    public void setRuns(int r){
+        if(r>=0){
+        runs=r;
+        }
+        else{
+            System.out.print("Cannot updated");
+        }
+    }
+     public void setName(String n){
+        name=n;
+     }
+     public void print(){
+        System.out.println("Captian Runs Are:" +runs);
+        System.out.println("Captian Name Is:" +name);
+        System.out.println("Opening BatsMAn Runs Are:" +runs);
+        System.out.println("Opening BatsMan Name Is:" +name);
+     }
+    public static void main(String args[]){
+     Player p1=new Player();
+     p1.setName("Ms Dhoni");
+     p1.setRuns(15000);
+     p1.setName("Rohit Sharma");
+     p1.setRuns(21000);
+     p1.print();
+    }
+ }
+
+
+
+Practice On Encapsulation Day 02
+public class BankAccount {
+private String accountNumber;
+private double balance;
+
+double be2=0.0;
+double be1=0.0;
+public BankAccount(String accountNumber,double balance){
+    this.accountNumber=accountNumber;
+    this.balance=balance;
+}
+public String  getAccountNumber(){
+ return accountNumber;
+}
+public double getBalance(){
+   return balance;
+}
+public void deposit(double amount){
+     be1=balance;
+    if(amount>0){
+        balance+=amount;
+    }
+    else{
+        System.out.println("Not Enough Money!!");
+    }
+}
+public void withdraw(double amount){
+  
+    if(amount>0 && balance>=amount){
+           be2=balance;
+        balance-=amount;
+         System.out.println("Withdraw done success");
+    }
+    else{
+         System.out.print("Withdraw Failed!!!");
+    }
+   
+}
+
+public void display(){
+    System.out.println("The Balance  is:"+be1);
+    System.out.println("The Balance Before Withdraw is:" +be2);
+     System.out.println("The Account Number is:"+accountNumber);
+     System.out.println("The Balance After Withdraw is:" +balance);
+}
+    public static void main(String[] args) {
+        BankAccount b1=new BankAccount("SBI0004565",500000.00);
+        b1.deposit(450000.00);
+        b1.withdraw(100000.00);
+        b1.display();
+    }
+}
+
